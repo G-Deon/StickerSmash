@@ -32,6 +32,16 @@ const DrawerLayout = () => {
           ),
         }}
       />
+      <Drawer.Screen
+        name="desafio-matematico"
+        options={{
+          headerTitle: 'Desafio Matemático',
+          drawerLabel: 'Desafio Matemático',
+          drawerIcon: ({ size, color }) => (
+            <MaterialIcons name="calculate" size={size} color={color} />
+          ),
+        }}
+      />
     </Drawer>
   );
 };
