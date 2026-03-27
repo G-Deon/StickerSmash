@@ -12,9 +12,9 @@ const getOperationSymbol = (operation: Operation): string => {
     case 'addition':
       return '+';
     case 'subtraction':
-      return '−';
+      return '-';
     case 'multiplication':
-      return '×';
+      return 'x';
     case 'division':
       return '÷';
   }
@@ -31,7 +31,6 @@ export const QuestionCard = ({ question }: QuestionCardProps) => {
         </Text>
         <Text className="text-5xl font-bold text-blue-600">{question.num2}</Text>
       </View>
-      <Text className="mt-6 text-2xl font-bold text-gray-800">= ?</Text>
     </View>
   );
 };

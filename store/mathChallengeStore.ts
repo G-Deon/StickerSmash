@@ -28,27 +28,20 @@ export interface GameStats {
 }
 
 export interface MathChallengeState {
-  // Game settings
-  selectedOperations: Operation[];
   selectedDifficulty: Difficulty | null;
 
-  // Game state
   currentQuestion: Question | null;
   currentQuestionIndex: number;
   questions: Question[];
   answers: Answer[];
 
-  // Game control
   isGameActive: boolean;
   isGameCompleted: boolean;
   timeRemaining: number;
 
-  // Score and stats
   currentScore: number;
   finalStats: GameStats | null;
 
-  // Actions
-  setSelectedOperations: (operations: Operation[]) => void;
   setSelectedDifficulty: (difficulty: Difficulty) => void;
   initializeGame: () => void;
   generateQuestions: () => void;
@@ -84,7 +77,7 @@ const calculateAnswer = (num1: number, num2: number, operation: Operation): numb
     case 'multiplication':
       return num1 * num2;
     case 'division':
-      return Math.round((num1 / num2) * 100) / 100; // Round to 2 decimal places
+      return Math.round((num1 / num2) * 100) / 100;
   }
 };
 
@@ -92,15 +85,12 @@ const calculateScore = (difficulty: Difficulty, isCorrect: boolean, timeTaken: n
   if (!isCorrect) return 0;
 
   const basePoints = difficulty === 'easy' ? 10 : difficulty === 'medium' ? 25 : 50;
-
-  // Speed bonus: 30 seconds - time taken (in seconds)
   const speedBonus = Math.max(0, Math.floor((30 - timeTaken) * 2));
 
   return basePoints + speedBonus;
 };
 
 export const useMathChallengeStore = create<MathChallengeState>((set, get) => ({
-  selectedOperations: [],
   selectedDifficulty: null,
   currentQuestion: null,
   currentQuestionIndex: 0,
@@ -112,23 +102,21 @@ export const useMathChallengeStore = create<MathChallengeState>((set, get) => ({
   currentScore: 0,
   finalStats: null,
 
-  setSelectedOperations: (operations) => set({ selectedOperations: operations }),
-
   setSelectedDifficulty: (difficulty) => set({ selectedDifficulty: difficulty }),
 
   generateQuestions: () => {
-    const { selectedOperations, selectedDifficulty } = get();
-    if (!selectedDifficulty || selectedOperations.length === 0) return;
+    const { selectedDifficulty } = get();
+    if (!selectedDifficulty) return;
 
     const [min, max] = getDifficultyRange(selectedDifficulty);
     const newQuestions: Question[] = [];
+    const operations: Operation[] = ['addition', 'subtraction', 'multiplication', 'division'];
 
     for (let i = 0; i < 10; i++) {
-      const operation = selectedOperations[Math.floor(Math.random() * selectedOperations.length)];
+      const operation = operations[i % 4];
       let num1 = generateRandomNumber(min, max);
       let num2 = generateRandomNumber(min, max);
 
-      // For division, ensure num1 > num2 to avoid decimals
       if (operation === 'division' && num1 < num2) {
         [num1, num2] = [num2, num1];
       }
@@ -232,7 +220,6 @@ export const useMathChallengeStore = create<MathChallengeState>((set, get) => ({
 
   resetGame: () =>
     set({
-      selectedOperations: [],
       selectedDifficulty: null,
       currentQuestion: null,
       currentQuestionIndex: 0,

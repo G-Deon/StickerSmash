@@ -30,7 +30,9 @@ export default function DesafioMatematico() {
       <Container>
         <View className="flex-1">
           {gameState === 'home' && <MathChallengeHome onStartGame={handleStartGame} />}
-          {gameState === 'playing' && <MathChallengeGame onGameEnd={handleGameEnd} />}
+          {gameState === 'playing' && (
+            <MathChallengeGame onGameEnd={handleGameEnd} onGameCancel={handlePlayAgain} />
+          )}
           {gameState === 'results' && <MathChallengeResults onPlayAgain={handlePlayAgain} />}
         </View>
       </Container>

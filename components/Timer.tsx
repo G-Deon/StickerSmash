@@ -17,7 +17,6 @@ export const Timer = ({ timeRemaining, onTimeEnd }: TimerProps) => {
     }
   }, [timeRemaining, onTimeEnd]);
 
-  // Determine color based on time remaining
   const isLow = displayTime <= 10;
   const isCritical = displayTime <= 5;
 
